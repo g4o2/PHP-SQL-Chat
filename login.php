@@ -35,7 +35,7 @@ if (isset($_COOKIE['email']) && isset($_COOKIE['password'])) {
             header("Location: ./login.php");
             die();
         }
-        if ($_COOKIE['email'] == 'g4o2@protonmail.com' || $_COOKIE['email'] == 'g4o3@protonmail.com' || $_POST["email"] == 'maxhu787@gmail.com') {
+        if ($_COOKIE['email'] == 'g4o2@example.com' || $_COOKIE['email'] == 'g4o3@example.com') {
             // error_log("Login success admin account (" . date(DATE_RFC2822) . ")\n", 3, "./logs/logs.log");
         } else {
             error_log("Login success " . $_COOKIE['email'] . " " . $ip . " (" . date(DATE_RFC2822) . ")\n", 3, "./logs/logs.log");
@@ -86,7 +86,7 @@ if (isset($_POST["email"]) && isset($_POST["pass"])) {
             header("Location: ./login.php");
             die();
         }
-        if ($_POST["email"] == 'g4o2@protonmail.com' || $_POST["email"] == 'g4o3@protonmail.com' || $_POST["email"] == 'maxhu787@gmail.com') {
+        if ($_POST["email"] == 'g4o2@example.com' || $_POST["email"] == 'g4o3@example.com') {
             // error_log("Login success admin account (" . date(DATE_RFC2822) . ")\n", 3, "./logs/logs.log");
         } else {
             error_log("Login success " . $_POST['email'] . " " . $ip . " (" . date(DATE_RFC2822) . ")\n", 3, "./logs/logs.log");
@@ -120,72 +120,72 @@ if (isset($_POST["email"]) && isset($_POST["pass"])) {
 <html lang="en">
 
 <head>
-    <title>Login</title>
-    <style>
-        html,
-        body {
-            height: 100%;
-            background-color: #fff !important;
-        }
+  <title>Login</title>
+  <style>
+  html,
+  body {
+    height: 100%;
+    background-color: #fff !important;
+  }
 
-        body {
-            display: -ms-flexbox;
-            display: -webkit-box;
-            display: flex;
-            -ms-flex-align: center;
-            -ms-flex-pack: center;
-            -webkit-box-align: center;
-            align-items: center;
-            -webkit-box-pack: center;
-            justify-content: center;
-            padding-top: 40px;
-            padding-bottom: 40px;
-            background-color: #f5f5f5;
-        }
+  body {
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-flex-align: center;
+    -ms-flex-pack: center;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background-color: #f5f5f5;
+  }
 
-        .form-signin {
-            width: 100%;
-            max-width: 330px;
-            padding: 15px;
-            margin: 0 auto;
-        }
+  .form-signin {
+    width: 100%;
+    max-width: 330px;
+    padding: 15px;
+    margin: 0 auto;
+  }
 
-        .form-signin .checkbox {
-            font-weight: 400;
-        }
+  .form-signin .checkbox {
+    font-weight: 400;
+  }
 
-        .form-signin .form-control {
-            position: relative;
-            box-sizing: border-box;
-            height: auto;
-            padding: 10px;
-            font-size: 16px;
-        }
+  .form-signin .form-control {
+    position: relative;
+    box-sizing: border-box;
+    height: auto;
+    padding: 10px;
+    font-size: 16px;
+  }
 
-        .form-signin .form-control:focus {
-            z-index: 2;
-        }
+  .form-signin .form-control:focus {
+    z-index: 2;
+  }
 
-        .form-signin input[type="email"] {
-            margin-bottom: -1px;
-            border-bottom-right-radius: 0;
-            border-bottom-left-radius: 0;
-        }
+  .form-signin input[type="email"] {
+    margin-bottom: -1px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
 
-        .form-signin input[type="password"] {
-            margin-bottom: 10px;
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
-        }
-    </style>
+  .form-signin input[type="password"] {
+    margin-bottom: 10px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  </style>
 </head>
 
 <body class="text-center">
-    <form class="form-signin" method="post" onsubmit="return doValidate();">
-        <img class="mb-4" src="./favicon.ico" alt="" width="72" height="72">
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <p>
-            <?php
+  <form class="form-signin" method="post" onsubmit="return doValidate();">
+    <img class="mb-4" src="./favicon.ico" alt="" width="72" height="72">
+    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
+    <p>
+      <?php
             if (isset($_SESSION["error"])) {
                 echo ('<p class="text-danger">' . htmlentities($_SESSION["error"]) . "</p>");
                 unset($_SESSION["error"]);
@@ -195,43 +195,44 @@ if (isset($_POST["email"]) && isset($_POST["pass"])) {
                 unset($_SESSION["success"]);
             }
             ?>
-        </p>
-        <label for="id_email" class="sr-only">Email address</label>
-        <input type="email" id="id_email" class="form-control" name="email" placeholder="Email address" required="" autofocus="">
-        <label for="id_pass" class="sr-only">Password</label>
-        <input type="password" id="id_pass" class="form-control" name="pass" placeholder="Password" required="">
-        <div class="checkbox mb-3">
-            <label>
-                <input type="checkbox" name="remember" value="remember" checked> Remember me
-            </label>
-        </div>
-        <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
-        <p class="mt-5 mb-3 text-muted">© <?= date("Y") ?></p>
-        <p>Don't have an account yet? <a href='./signup.php'>register</a></p>
-    </form>
-    <script>
-        function doValidate() {
-            console.log("Validating...");
-            try {
-                email = document.getElementById("id_email").value;
-                pw = document.getElementById("id_pass").value;
-                console.log("Validating email=" + email);
-                console.log("Validating pw=" + pw);
-                if (pw == null || pw == "" || email == null || email == "") {
-                    alert("Both fields must be filled out");
-                    return false;
-                }
-                if (email.search("@") === -1) {
-                    alert("Email address must contain @");
-                    return false;
-                }
-                return true;
-            } catch (e) {
-                return false;
-            }
-            return false;
-        }
-    </script>
+    </p>
+    <label for="id_email" class="sr-only">Email address</label>
+    <input type="email" id="id_email" class="form-control" name="email" placeholder="Email address" required=""
+      autofocus="">
+    <label for="id_pass" class="sr-only">Password</label>
+    <input type="password" id="id_pass" class="form-control" name="pass" placeholder="Password" required="">
+    <div class="checkbox mb-3">
+      <label>
+        <input type="checkbox" name="remember" value="remember" checked> Remember me
+      </label>
+    </div>
+    <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
+    <p class="mt-5 mb-3 text-muted">© <?= date("Y") ?></p>
+    <p>Don't have an account yet? <a href='./signup.php'>register</a></p>
+  </form>
+  <script>
+  function doValidate() {
+    console.log("Validating...");
+    try {
+      email = document.getElementById("id_email").value;
+      pw = document.getElementById("id_pass").value;
+      console.log("Validating email=" + email);
+      console.log("Validating pw=" + pw);
+      if (pw == null || pw == "" || email == null || email == "") {
+        alert("Both fields must be filled out");
+        return false;
+      }
+      if (email.search("@") === -1) {
+        alert("Email address must contain @");
+        return false;
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+    return false;
+  }
+  </script>
 </body>
 
 </html>
