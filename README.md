@@ -1,4 +1,4 @@
-# g4o2-chat
+# PHP-SQL-Chat
 
 ![Contributors](https://img.shields.io/github/contributors/g4o2-chat/PHP-SQL-Chat?color=blue) 
 ![Github stars](https://img.shields.io/github/stars/g4o2-chat/PHP-SQL-Chat) 
