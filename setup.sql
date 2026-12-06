@@ -36,3 +36,15 @@ CREATE TABLE `friendship_status` (
   `status_code` char(1) NOT NULL,
   `specifier_id` bigint(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci
+
+ALTER TABLE `account`
+  ADD PRIMARY KEY (`user_id`);
+
+ALTER TABLE `chatlog`
+  ADD PRIMARY KEY (`message_id`);
+
+ALTER TABLE `account`
+  MODIFY `user_id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+
+ALTER TABLE `chatlog`
+  MODIFY `message_id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
